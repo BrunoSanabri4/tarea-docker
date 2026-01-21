@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    container_name: db_tarea_directo
+    environment:
+      POSTGRES_DB: tareadb
+      POSTGRES_USER: tareauser
+      POSTGRES_PASSWORD: tareapass
+    volumes:
+      - volumentarea:/var/lib/postgresql/data
+    networks:
+      - redtarea
+    ports:
+      - "5435:5432"
+
+  web:
+    image: nginx:1.27-alpine
+    container_name: web_tarea_directo
+    depends_on:
+      - db
+    networks:
+      - redtarea
+    ports:
+      - "8081:80"
+
+volumes:
+  volumentarea:
+    external: true
+
+networks:
+  redtarea:
+    external: true

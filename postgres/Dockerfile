@@ -1,0 +1,7 @@
+FROM postgres:16
+
+ENV POSTGRES_DB=tareadb
+ENV POSTGRES_USER=tareauser
+ENV POSTGRES_PASSWORD=tareapass
+
+EXPOSE 5432

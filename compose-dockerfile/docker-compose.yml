@@ -1,0 +1,36 @@
+services:
+  db:
+    build:
+      context: ../postgres
+      dockerfile: Dockerfile
+    container_name: db_tarea
+    environment:
+      POSTGRES_DB: tareadb
+      POSTGRES_USER: tareauser
+      POSTGRES_PASSWORD: tareapass
+    volumes:
+      - volumentarea:/var/lib/postgresql/data
+    networks:
+      - redtarea
+    ports:
+      - "5434:5432"
+
+  web:
+    build:
+      context: ../nginx
+      dockerfile: Dockerfile
+    container_name: web_tarea
+    depends_on:
+      - db
+    networks:
+      - redtarea
+    ports:
+      - "8080:80"
+
+volumes:
+  volumentarea:
+    external: true
+
+networks:
+  redtarea:
+    external: true
